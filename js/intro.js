@@ -4,34 +4,38 @@
   var doc = document.documentElement;
   var first = document.getElementById('brand-first');
   var last = document.getElementById('brand-last');
-  var gap = document.querySelector('.brand-gap');
 
   var GLYPHS = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЮЯ#$%&@<>/\\=+01';
   var LAST_LAT = 'KANEV';
-  var LAST_CYR = 'КАНЕВ';
+  var LAST_CYR = 'КЪНЕВ';
 
   function markSeen() { try { sessionStorage.setItem('ak-intro', '1'); } catch (e) {} }
 
+  // random glyphs → Cyrillic in Bulgarian flag colors → Latin
   function scrambleLast(duration) {
     return new Promise(function (resolve) {
-      last.classList.add('on', 'glitching');
-      gap.style.opacity = 1;
+      last.classList.add('on', 'flag');
       var t0 = performance.now();
+      var flicker = 0;
       function step(now) {
         var p = Math.min(1, (now - t0) / duration);
         var out = '';
         for (var i = 0; i < 5; i++) {
-          var lockCyr = 0.18 + i * 0.07;
-          var lockLat = 0.6 + i * 0.07;
+          var lockCyr = 0.1 + i * 0.05;
+          var lockLat = 0.68 + i * 0.05;
           if (p >= lockLat) out += LAST_LAT[i];
-          else if (p >= lockCyr && Math.random() > 0.12) out += LAST_CYR[i];
+          else if (p >= lockCyr) out += LAST_CYR[i];
           else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
         }
         last.textContent = out;
+        if (now - flicker > 90) {
+          flicker = now;
+          last.classList.toggle('split', p < 0.3 || p > 0.62 ? Math.random() < 0.6 : Math.random() < 0.15);
+        }
         if (p < 1) requestAnimationFrame(step);
         else {
           last.textContent = LAST_LAT;
-          setTimeout(function () { last.classList.remove('glitching'); }, 260);
+          last.classList.remove('flag', 'split');
           resolve();
         }
       }
@@ -39,12 +43,39 @@
     });
   }
 
-  function reveal() {
-    doc.classList.remove('intro-pending');
-    doc.classList.add('intro-done');
-    first.classList.add('on');
-    last.classList.add('on');
-    document.dispatchEvent(new CustomEvent('ak:intro-done'));
+  // radial wipe from the name out to the page
+  function wipe(duration) {
+    return new Promise(function (resolve) {
+      var introEl = document.getElementById('intro');
+      var r = first.getBoundingClientRect();
+      var cx = r.left + r.width * 0.75, cy = r.top + r.height / 2;
+      var W = window.innerWidth, H = window.innerHeight;
+      var maxR = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 120;
+      introEl.classList.add('revealing');
+      doc.classList.add('revealing');
+      doc.classList.remove('intro-pending');
+      doc.classList.add('intro-done');
+      first.classList.add('on');
+      last.classList.add('on');
+      document.dispatchEvent(new CustomEvent('ak:intro-reveal'));
+      var t0 = performance.now();
+      function step(now) {
+        var p = Math.min(1, (now - t0) / duration);
+        var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        var rad = e * maxR;
+        var m = 'radial-gradient(circle at ' + cx + 'px ' + cy + 'px, transparent ' + rad + 'px, #000 ' + (rad + 90) + 'px)';
+        introEl.style.webkitMaskImage = m;
+        introEl.style.maskImage = m;
+        if (p < 1) requestAnimationFrame(step);
+        else {
+          introEl.remove();
+          doc.classList.remove('revealing');
+          document.dispatchEvent(new CustomEvent('ak:intro-done'));
+          resolve();
+        }
+      }
+      requestAnimationFrame(step);
+    });
   }
 
   window.AKIntro = {
@@ -268,10 +299,8 @@
       [0.335, 0.08, 'pi', 'piserver'],
       [0.37, 0.92, 'server', 'vault'],
       [0.115, 0.66, MOBILE ? 'laptop' : 'phone', 'client'],
-      [0.5, 0.12, 'cloud', 'edge'],
-      [0.64, 0.6, 'camera', 'iot'],
-      [0.83, 0.2, 'server', 'backup'],
-      [0.95, 0.85, 'laptop', 'peer']
+      [0.47, 0.12, 'cloud', 'edge'],
+      [0.53, 0.66, 'camera', 'iot']
     ];
     var used = new Set();
     HERO_DEF.forEach(function (h) {
@@ -292,7 +321,7 @@
       heroes[hq].t = ht;
       ht += Math.max(170, 420 * Math.pow(0.84, hq - 2));
     }
-    var BB = [[0, 1, T.link1], [1, 2, 0], [1, 5, 0], [2, 3, 0], [2, 4, 0], [3, 6, 0], [4, 7, 0], [6, 7, 0], [6, 8, 0], [8, 9, 0], [7, 9, 0]];
+    var BB = [[0, 1, T.link1], [1, 2, 0], [1, 5, 0], [2, 3, 0], [2, 4, 0], [3, 6, 0], [4, 7, 0], [6, 7, 0]];
     BB.forEach(function (bb2) {
       var a2 = heroes[bb2[0]], b2 = heroes[bb2[1]];
       var start = bb2[2] || Math.max(a2.t, b2.t) + 250;
@@ -378,7 +407,7 @@
     var p3 = easeIO(prog(T.heroes - 400, 2800));
     fx = lerp(fx, cx, p3); fy = lerp(fy, cy, p3);
     z = lerp(z, z1, p3);
-    var p4 = easeIO(prog(T.mesh + 200, T.meshDur * 0.95));
+    var p4 = easeIO(prog(T.mesh - 400, T.meshDur * 0.52));
     fx = lerp(fx, W / 2, p4); fy = lerp(fy, H / 2, p4);
     z = Math.exp(lerp(Math.log(z), Math.log(1), p4));
     return [fx, fy, z];
@@ -637,7 +666,9 @@
       if (STATE[i] !== 2) continue;
       ctx.rect(SX[i] - r / 2, SY[i] - r / 2, r, r);
     }
+    ctx.globalAlpha = sp > 0.78 ? 1 - smooth((sp - 0.78) / 0.22) : 1;
     ctx.fill();
+    ctx.globalAlpha = 1;
     if (pulsing) {
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
@@ -788,7 +819,7 @@
     }
 
     // DOM crossfade near end of settle
-    if (sp > 0.82 && !first.classList.contains('on')) first.classList.add('on');
+    if (sp > 0.78 && !first.classList.contains('on')) first.classList.add('on');
 
     hud(arrived, arrivedEdges.length + backbone.filter(function (x) { return t > x.t; }).length);
 
@@ -808,17 +839,17 @@
     markSeen();
     removeListeners();
     first.classList.add('on');
-    introEl.classList.add('fade');
-    skipBtn.style.display = 'none';
-    var go = function () {
-      reveal();
-      setTimeout(function () { introEl.remove(); skipBtn.remove(); }, 700);
-    };
+    introEl.classList.add('settling');
+    skipBtn.remove();
     if (skipped) {
-      scrambleLast(520).then(go);
+      canvas.style.transition = 'opacity .3s ease';
+      canvas.style.opacity = '0';
     } else {
-      scrambleLast(1100).then(go);
+      ctx.clearRect(0, 0, W, H);
     }
+    scrambleLast(skipped ? 700 : 1500).then(function () {
+      return wipe(skipped ? 600 : 1100);
+    });
   }
 
   function onKey(e) { if (e.key === 'Tab') return; finish(true); }

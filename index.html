@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Anthony Kanev — Cybersecurity, Systems &amp; Software</title>
-  <meta name="description" content="Anthony Kanev — cybersecurity student at NJIT, owner of TheSlabGuy, builder of MakerMetrics and Project Loom, homelab operator, and world-ranked ballroom dancer." />
-  <meta name="theme-color" content="#05070a" />
+  <title>Anthony Kanev · Cybersecurity student at NJIT</title>
+  <meta name="description" content="Anthony Kanev is a junior at NJIT studying Information Technology with a concentration in Cybersecurity. He runs TheSlabGuy, built MakerMetrics, and maintains a self-hosted home lab." />
+  <meta name="theme-color" content="#f5f1e8" />
   <link rel="canonical" href="https://www.anthonykanev.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Anthony Kanev" />
-  <meta property="og:description" content="Cybersecurity student at NJIT. I build the tools I need, lock them down, and run them myself." />
+  <meta property="og:description" content="Junior at NJIT studying IT with a concentration in Cybersecurity." />
   <meta property="og:url" content="https://www.anthonykanev.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@500;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..600&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@500;600;800&display=swap" />
   <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="preload" as="image" href="/assets/slabs/charizard.webp" />
 
   <script>
     (function () {
@@ -32,13 +33,15 @@
             d.classList.remove('intro-pending');
             d.classList.add('intro-done');
           }
-        }, 22000);
+        }, 30000);
       } else {
         d.classList.add('intro-done');
       }
     })();
   </script>
   <script src="/js/intro.js" defer></script>
+  <script src="/js/widgets.js" defer></script>
+  <script src="/js/graph.js" defer></script>
   <script src="/js/site.js" defer></script>
 </head>
 <body>
@@ -57,592 +60,429 @@
   </div>
   <button class="intro-skip" id="intro-skip" type="button">Skip intro <kbd>esc</kbd></button>
 
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Anthony Kanev, back to top">
-        <span class="brand-first" id="brand-first" aria-hidden="true">ANTHONY</span><span class="brand-gap" aria-hidden="true"> </span><span class="brand-last" id="brand-last" aria-hidden="true">KANEV</span>
-      </a>
-      <nav class="site-nav" aria-label="Sections">
-        <a href="#experience">Experience</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="#top" aria-label="Anthony Kanev, back to top">
+          <span class="brand-first" id="brand-first" aria-hidden="true">ANTHONY</span><span class="brand-last" id="brand-last" aria-hidden="true">KANEV</span>
+        </a>
+        <button class="replay" id="replay-intro" type="button" aria-label="Replay the intro animation" title="Replay intro">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" /><path d="M4.6 4.5v4.8h4.8" /></svg>
+        </button>
+      </div>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#work">Work</a>
         <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
         <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-small" href="/Anthony_Kanev_Resume.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-tonal btn-sm" href="/Anthony_Kanev_Resume.pdf" download>Resume</a>
     </div>
   </header>
 
-  <nav class="rail" aria-hidden="true">
-    <div class="rail-line"></div>
-    <div class="rail-packet" id="rail-packet"></div>
-  </nav>
-
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero container" id="top">
-      <p class="hero-kicker mono reveal"><span class="status-dot" aria-hidden="true"></span>B.S. IT, Cybersecurity · NJIT, exp. Fall 2027 · Fair Lawn, NJ</p>
-      <h1 class="hero-title reveal"><span class="sr-only">Anthony Kanev. </span>I build the tools I need, <span class="accent">lock them down,</span> and run them myself.</h1>
-      <p class="hero-sub reveal">I run a profitable Etsy business, built the open-source analytics platform behind it, and self-host my own infrastructure, with every change logged. Now I&rsquo;m designing a local-first memory system so AI can learn who you are from what you actually do.</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary" href="#projects">See the work</a>
-        <a class="btn" href="/Anthony_Kanev_Resume.pdf" download>Download résumé</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    <!-- ================= INTRO ================= -->
+    <section class="sheet sheet-intro" id="top" aria-labelledby="intro-title">
+      <div class="wrap intro-grid">
+        <div class="intro-copy">
+          <p class="eyebrow">Anthony Kanev · Fair Lawn, NJ</p>
+          <h1 id="intro-title">Junior at NJIT, studying IT with a concentration in Cybersecurity.</h1>
+          <p class="lede">Outside of class I run <a href="#work">TheSlabGuy</a>, a small Etsy business that makes acrylic trading-card displays, and I built <a href="#p-mm">MakerMetrics</a>, the open-source analytics tool it runs on. I also keep a Raspberry Pi home lab running and log every change I make to it.</p>
+          <p class="lede lede-2">I&rsquo;m looking for internships in cybersecurity and IT.</p>
+          <div class="intro-actions">
+            <a class="btn btn-filled" href="mailto:anthonykanev@yahoo.com">Email me</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/anthony-kanev" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-outline" href="https://github.com/ButterMyGit" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <aside class="now" aria-labelledby="now-title">
+          <h2 class="now-title" id="now-title">Right now</h2>
+          <ul class="now-list">
+            <li>
+              <svg class="now-shape s-cobalt" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie12" /></svg>
+              <span class="now-k">Studying</span>
+              <span class="now-v">B.S. Information Technology, Cybersecurity concentration. NJIT, graduating Fall 2027.</span>
+            </li>
+            <li>
+              <svg class="now-shape s-tangerine" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="clover4" /></svg>
+              <span class="now-k">Running</span>
+              <span class="now-v"><a href="#work">TheSlabGuy</a> on Etsy since March 2025.</span>
+            </li>
+            <li>
+              <svg class="now-shape s-plum" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie8" /></svg>
+              <span class="now-k">Building</span>
+              <span class="now-v"><a href="#p-mm">MakerMetrics</a> and <a href="#p-loom">Project Loom</a>.</span>
+            </li>
+            <li>
+              <svg class="now-shape s-leaf" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="burst" /></svg>
+              <span class="now-k">Preparing for</span>
+              <span class="now-v">CompTIA Security+.</span>
+            </li>
+          </ul>
+        </aside>
       </div>
-
-      <dl class="stats reveal">
-        <div class="stat">
-          <dt class="stat-num"><span data-count="60" data-prefix="&gt;" data-suffix="%">&gt;60%</span></dt>
-          <dd>average profit margin at TheSlabGuy</dd>
-        </div>
-        <div class="stat">
-          <dt class="stat-num"><span data-count="18983" data-suffix="%">18,983%</span></dt>
-          <dd>year-over-year growth in Etsy search visits</dd>
-        </div>
-        <div class="stat">
-          <dt class="stat-num"><span data-count="10" data-suffix="+">10+</span></dt>
-          <dd>Docker containers on a self-hosted Pi server</dd>
-        </div>
-        <div class="stat">
-          <dt class="stat-num"><span data-scramble>2nd</span></dt>
-          <dd>in the world, Under-21 Rhythm ballroom</dd>
-        </div>
-      </dl>
     </section>
 
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section container" id="experience" aria-labelledby="h-exp">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">01</span>
-        <h2 class="sec-title" id="h-exp">Experience</h2>
-        <span class="sec-tag mono">uplinks</span>
-      </header>
+    <!-- ================= WORK ================= -->
+    <section class="sheet sheet-work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="sheet-head">
+          <h2 id="work-title">Work</h2>
+          <p>Two jobs: one I created, one I was hired for.</p>
+        </header>
 
-      <article class="card card-wide reveal">
-        <div class="card-body">
-          <p class="card-meta mono">Mar 2025 – Present · <a href="https://theslabguy.etsy.com" target="_blank" rel="noopener">theslabguy.etsy.com</a></p>
-          <h3 class="card-title">TheSlabGuy <span class="card-role">Owner</span></h3>
-          <p class="card-lede">Custom recessed acrylic display cases and original art for trading cards, made to order and sold on Etsy.</p>
-          <ul class="card-points">
-            <li>Turned a hobby into a profitable business with a <strong>&gt;60% average profit margin</strong> by optimizing shipping, materials, and production. <strong>200+ sales in 2026 alone</strong>, more than the prior 9 months combined.</li>
-            <li>Grew Etsy search-driven visits <strong>18,983% YoY</strong> and social referrals <strong>35,100% YoY</strong> with Instagram Reels; lifted conversion from a 1.4% all-time average to 2.0% in the best month to date.</li>
-          </ul>
-          <ul class="chips" aria-label="Skills">
-            <li>E-commerce</li><li>Etsy SEO</li><li>Unit economics</li><li>Short-form video</li>
-          </ul>
-        </div>
-        <div class="viz viz-slab" aria-hidden="true">
-          <svg viewBox="0 0 140 220" class="slab-svg">
-            <defs>
-              <linearGradient id="holo" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#22d3ee" stop-opacity="0" />
-                <stop offset=".5" stop-color="#cffafe" stop-opacity=".6" />
-                <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
-              </linearGradient>
-              <clipPath id="slab-card-clip"><rect x="31" y="55" width="78" height="108" rx="4" /></clipPath>
-            </defs>
-            <rect class="d" pathLength="1" x="6" y="6" width="128" height="208" rx="12" />
-            <rect class="d d2" pathLength="1" x="18" y="16" width="104" height="24" rx="3" />
-            <text class="svg-mono" x="24" y="27">THESLABGUY</text>
-            <text class="svg-mono dim" x="24" y="35">5.23×3.12 · ¼″</text>
-            <rect class="d d3" pathLength="1" x="24" y="48" width="92" height="122" rx="6" />
-            <g class="slab-card">
-              <rect x="31" y="55" width="78" height="108" rx="4" class="card-face" />
-              <rect x="37" y="62" width="66" height="50" rx="2" class="card-art" />
-              <circle cx="70" cy="87" r="15" class="card-orb" />
-              <rect x="37" y="118" width="46" height="4" rx="2" class="card-line" />
-              <rect x="37" y="127" width="60" height="3" rx="1.5" class="card-line dim" />
-              <rect x="37" y="134" width="52" height="3" rx="1.5" class="card-line dim" />
-              <rect x="37" y="148" width="30" height="8" rx="2" class="card-line" />
-              <g clip-path="url(#slab-card-clip)"><rect class="holo-sweep" x="0" y="40" width="46" height="150" fill="url(#holo)" /></g>
-            </g>
-            <circle class="d d4 screw" pathLength="1" cx="16" cy="54" r="4" />
-            <circle class="d d4 screw" pathLength="1" cx="124" cy="54" r="4" />
-            <circle class="d d4 screw" pathLength="1" cx="16" cy="164" r="4" />
-            <circle class="d d4 screw" pathLength="1" cx="124" cy="164" r="4" />
-            <text class="svg-mono dim" x="70" y="196" text-anchor="middle">SCREWDOWN · ACRYLIC</text>
-          </svg>
-          <div class="slab-stats">
-            <div class="kv"><span class="kv-num" data-count="18983" data-suffix="%">18,983%</span><span class="kv-label">Etsy search visits, YoY</span></div>
-            <div class="kv"><span class="kv-num" data-count="35100" data-suffix="%">35,100%</span><span class="kv-label">social referrals, YoY</span></div>
-            <div class="conv">
-              <div class="conv-row"><span>all-time</span><span class="bar"><i style="--w:70%"></i></span><span class="mono">1.4%</span></div>
-              <div class="conv-row"><span>best month</span><span class="bar"><i style="--w:100%"></i></span><span class="mono">2.0%</span></div>
-              <span class="kv-label">conversion rate</span>
+        <article class="slab-feature">
+          <div class="slab-stage">
+            <svg class="slab-backdrop" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie12" /></svg>
+            <button class="slab" id="slab" type="button" aria-describedby="slab-hint">
+              <span class="slab-body">
+                <img id="slab-img" src="/assets/slabs/charizard.webp" width="600" height="1008" alt="TheSlabGuy acrylic display with a Mega Charizard X card and custom background art" />
+                <span class="slab-glare" aria-hidden="true"></span>
+              </span>
+            </button>
+            <div class="slab-meta">
+              <span class="slab-name" id="slab-name" aria-live="polite">Mega Charizard X</span>
+              <span class="slab-dots" id="slab-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
             </div>
+            <p class="slab-hint" id="slab-hint">Tap the display to see another one.</p>
           </div>
-        </div>
-      </article>
 
-      <article class="card card-wide reveal">
-        <div class="card-body">
-          <p class="card-meta mono">Sep 2024 – Jun 2025 · Hackensack, NJ</p>
-          <h3 class="card-title">Dellicker Strategies <span class="card-role">Cybersecurity Intern</span></h3>
-          <p class="card-lede">Veteran-owned company managing cybersecurity for New Jersey school districts.</p>
-          <ul class="card-points">
-            <li>Analyzed school-district cybersecurity, business-management practices, and acceptable-use frameworks against <strong>NIST</strong> and <strong>ISO 27001</strong>.</li>
-            <li>Presented to a board of <strong>5+ district clients</strong> on best practices for general machine-learning models, early in ML&rsquo;s arrival in school environments.</li>
-          </ul>
-          <ul class="chips" aria-label="Skills">
-            <li>NIST CSF</li><li>ISO 27001</li><li>Policy review</li><li>Presenting</li>
-          </ul>
-        </div>
-        <div class="viz viz-audit" aria-hidden="true">
-          <div class="audit mono">
-            <div class="audit-head"><span>district-audit.log</span><span class="dim">5 clients</span></div>
-            <ul class="audit-list">
-              <li style="--i:0"><span class="audit-k">NIST CSF</span><span class="audit-v">identify</span><b class="tick">✓</b></li>
-              <li style="--i:1"><span class="audit-k"></span><span class="audit-v">protect</span><b class="tick">✓</b></li>
-              <li style="--i:2"><span class="audit-k"></span><span class="audit-v">detect</span><b class="tick">✓</b></li>
-              <li style="--i:3"><span class="audit-k"></span><span class="audit-v">respond</span><b class="tick">✓</b></li>
-              <li style="--i:4"><span class="audit-k"></span><span class="audit-v">recover</span><b class="tick">✓</b></li>
-              <li style="--i:5"><span class="audit-k">ISO 27001</span><span class="audit-v">controls mapped</span><b class="tick">✓</b></li>
-              <li style="--i:6"><span class="audit-k">AUP</span><span class="audit-v">acceptable use</span><b class="tick">✓</b></li>
-              <li style="--i:7"><span class="audit-k">BOARD</span><span class="audit-v">ML best practices</span><b class="tick">▶</b></li>
-            </ul>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section container" id="projects" aria-labelledby="h-proj">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">02</span>
-        <h2 class="sec-title" id="h-proj">Projects</h2>
-        <span class="sec-tag mono">services</span>
-      </header>
-
-      <div class="proj-grid">
-        <!-- MakerMetrics -->
-        <article class="card proj proj-lg reveal">
-          <div class="viz viz-mm" aria-hidden="true">
-            <svg viewBox="0 0 360 170">
-              <g class="mm-doc">
-                <path class="d" pathLength="1" d="M16 22 h52 l14 14 v104 h-66 z" />
-                <path class="d" pathLength="1" d="M68 22 v14 h14" />
-                <text class="svg-mono" x="24" y="52">.csv</text>
-                <rect class="mm-row" style="--i:0" x="24" y="64" width="50" height="5" rx="1.5" />
-                <rect class="mm-row" style="--i:1" x="24" y="76" width="44" height="5" rx="1.5" />
-                <rect class="mm-row" style="--i:2" x="24" y="88" width="50" height="5" rx="1.5" />
-                <rect class="mm-row" style="--i:3" x="24" y="100" width="38" height="5" rx="1.5" />
-                <rect class="mm-row" style="--i:4" x="24" y="112" width="48" height="5" rx="1.5" />
-                <rect class="mm-row" style="--i:5" x="24" y="124" width="42" height="5" rx="1.5" />
-              </g>
-              <path class="mm-pipe" d="M90 81 H132" />
-              <circle class="mm-pkt" r="2.4" cx="90" cy="81" />
-              <circle class="mm-pkt p2" r="2.4" cx="90" cy="81" />
-              <g class="mm-chart">
-                <path class="axis" d="M142 20 V140 H350" />
-                <g class="mm-bars">
-                  <rect style="--i:0" x="150" y="110" width="12" height="30" />
-                  <rect style="--i:1" x="168" y="104" width="12" height="36" />
-                  <rect style="--i:2" x="186" y="98" width="12" height="42" />
-                  <rect style="--i:3" x="204" y="84" width="12" height="56" />
-                  <rect style="--i:4" x="222" y="66" width="12" height="74" />
-                  <rect style="--i:5" x="240" y="44" width="12" height="96" />
-                  <rect style="--i:6" x="258" y="36" width="12" height="104" />
-                  <rect style="--i:7" x="276" y="58" width="12" height="82" />
-                </g>
-                <path class="mm-band" d="M288 60 L346 40 L346 92 L288 72 Z" />
-                <path class="mm-trend d" pathLength="1" d="M156 112 L174 106 L192 99 L210 86 L228 68 L246 47 L264 39 L282 60" />
-                <path class="mm-forecast" d="M282 60 L346 66" />
-                <text class="svg-mono dim" x="300" y="34">forecast</text>
-              </g>
-              <text class="svg-mono dim" x="16" y="160">import → dedupe → analyze → forecast</text>
-            </svg>
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono">Jan 2026 – Present · <span class="live-dot"></span>live</p>
-            <h3 class="card-title">MakerMetrics</h3>
-            <p>Fully open-source Etsy sales analytics. Sellers import their shop&rsquo;s CSV exports into a secure, multi-tenant dashboard with forecasting, customer and product insights, and a bring-your-own-key AI analyst. Built because my own shop needed it.</p>
-            <ul class="chips" aria-label="Stack">
-              <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Postgres RLS</li><li>Vercel</li>
-            </ul>
-            <p class="card-links">
-              <a href="https://makermetrics.pro" target="_blank" rel="noopener">makermetrics.pro ↗</a>
-              <a href="https://github.com/ButterMyGit/MakerMetrics" target="_blank" rel="noopener">GitHub ↗</a>
-            </p>
+          <div class="slab-copy">
+            <p class="role"><span>Owner</span><span>Mar 2025 – present</span></p>
+            <h3>TheSlabGuy</h3>
+            <p>I design recessed acrylic displays with original background art for trading cards, make them to order, and sell them on Etsy. Those are real ones on the left.</p>
+            <dl class="results" data-view="bars">
+              <div><dt>Profit margin</dt><dd><strong>Over 60%</strong> on average, from tuning shipping, materials, and production</dd></div>
+              <div><dt>Sales</dt><dd><strong>200+ in 2026</strong>, more than the previous nine months combined</dd></div>
+              <div><dt>Traffic</dt><dd>Etsy search visits up <strong>18,983%</strong> year over year; social referrals up <strong>35,100%</strong> from Instagram Reels</dd></div>
+              <div>
+                <dt>Conversion</dt>
+                <dd>
+                  <span class="conv"><span class="conv-bar" style="--w:70%"><i></i></span><span>1.4% all-time</span></span>
+                  <span class="conv"><span class="conv-bar is-best" style="--w:100%"><i></i></span><span>2.0% best month</span></span>
+                </dd>
+              </div>
+            </dl>
+            <a class="text-link" href="https://theslabguy.etsy.com" target="_blank" rel="noopener">Visit the shop <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <!-- Loom -->
-        <article class="card proj proj-lg reveal">
-          <div class="viz viz-loom" aria-hidden="true">
-            <svg viewBox="0 0 360 170">
-              <g class="loom-edges">
-                <path class="d" pathLength="1" d="M90 44 L180 34" />
-                <path class="d" pathLength="1" d="M180 34 L270 48" />
-                <path class="d" pathLength="1" d="M90 44 L270 48" />
-              </g>
-              <g class="loom-evidence">
-                <path pathLength="1" style="--i:0" d="M90 44 L40 136" />
-                <path pathLength="1" style="--i:1" d="M90 44 L110 136" />
-                <path pathLength="1" style="--i:2" d="M180 34 L75 136" />
-                <path pathLength="1" style="--i:3" d="M180 34 L180 136" />
-                <path pathLength="1" style="--i:4" d="M180 34 L250 136" />
-                <path pathLength="1" style="--i:5" d="M270 48 L215 136" />
-                <path pathLength="1" style="--i:6" d="M270 48 L285 136" />
-                <path pathLength="1" style="--i:7" d="M270 48 L320 136" />
-              </g>
-              <g class="loom-sem">
-                <circle cx="90" cy="44" r="9" /><circle cx="180" cy="34" r="11" /><circle cx="270" cy="48" r="9" />
-                <text class="svg-mono" x="90" y="24" text-anchor="middle">pattern</text>
-                <text class="svg-mono" x="180" y="14" text-anchor="middle">trait</text>
-                <text class="svg-mono" x="270" y="28" text-anchor="middle">preference</text>
-              </g>
-              <path class="axis" d="M20 136 H340" />
-              <g class="loom-ticks">
-                <text class="svg-mono dim" x="20" y="156">2023</text>
-                <text class="svg-mono dim" x="170" y="156">2025</text>
-                <text class="svg-mono dim" x="310" y="156">2026</text>
-              </g>
-              <g class="loom-dots">
-                <circle style="--dx:120px;--dy:-60px;--i:0" cx="40" cy="136" r="4" />
-                <circle style="--dx:-10px;--dy:-90px;--i:1" cx="75" cy="136" r="4" />
-                <circle style="--dx:160px;--dy:-30px;--i:2" cx="110" cy="136" r="4" />
-                <circle style="--dx:-80px;--dy:-70px;--i:3" cx="145" cy="136" r="4" />
-                <circle style="--dx:60px;--dy:-100px;--i:4" cx="180" cy="136" r="4" />
-                <circle style="--dx:-140px;--dy:-40px;--i:5" cx="215" cy="136" r="4" />
-                <circle style="--dx:50px;--dy:-50px;--i:6" cx="250" cy="136" r="4" />
-                <circle style="--dx:-200px;--dy:-85px;--i:7" cx="285" cy="136" r="4" />
-                <circle style="--dx:-60px;--dy:-20px;--i:8" cx="320" cy="136" r="4" />
-              </g>
-            </svg>
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono">Jun 2026 – Present · in development</p>
-            <h3 class="card-title">Project Loom</h3>
-            <p>A local-first, stateful personal knowledge architecture. It ingests multi-source behavioral data, reconciles it by when things actually happened, and versions what it learns, so an LLM can understand you through your actions and ideas instead of a flat list of remembered sentences.</p>
-            <ul class="chips" aria-label="Stack">
-              <li>Python</li><li>KuzuDB</li><li>LanceDB</li><li>FastMCP</li><li>Local LLMs</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Pi -->
-        <article class="card proj reveal">
-          <div class="viz viz-pi" aria-hidden="true">
-            <div class="rack mono">
-              <div class="rack-head"><span>piserver</span><span class="dim">rpi 4b · docker</span></div>
-              <ul class="rack-list">
-                <li style="--i:0"><i class="led"></i><span>nginx-proxy-mgr</span><em>proxy</em></li>
-                <li style="--i:1"><i class="led"></i><span>wireguard</span><em>vpn</em></li>
-                <li style="--i:2"><i class="led"></i><span>portainer</span><em>mgmt</em></li>
-                <li style="--i:3"><i class="led"></i><span>vaultwarden</span><em>secrets</em></li>
-                <li style="--i:4"><i class="led"></i><span>nextcloud</span><em>files</em></li>
-                <li style="--i:5"><i class="led"></i><span>paperless-ngx</span><em>docs</em></li>
-                <li style="--i:6"><i class="led"></i><span>jellyfin</span><em>media</em></li>
-                <li style="--i:7"><i class="led"></i><span>+ more</span><em>logged</em></li>
-              </ul>
-              <div class="tunnel"><span>wg0</span><span class="tunnel-line"><i></i></span><span>cloudflare</span></div>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono">Sep 2024 – Present</p>
-            <h3 class="card-title">Raspberry Pi Home Lab</h3>
-            <p>A self-hosted server running 10+ Docker containers behind Cloudflare DNS, WireGuard VPN tunneling, and dynamic DNS. Every change, fix, and incident is tracked and analyzed in Obsidian.</p>
-            <ul class="chips" aria-label="Stack">
-              <li>Docker</li><li>WireGuard</li><li>Cloudflare</li><li>Linux</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Wallet -->
-        <article class="card proj reveal">
-          <div class="viz viz-wallet" aria-hidden="true">
-            <div class="wallet mono">
-              <div class="w-head"><span>wallet.spec</span><span class="badge">in development</span></div>
-              <div class="w-row"><span class="w-k">path</span><span class="w-v" data-type="m/84'/0'/0'/0/0"></span></div>
-              <div class="w-row"><span class="w-k">format</span><span class="w-v">BIP-84 · native segwit</span></div>
-              <div class="w-row"><span class="w-k">address</span><span class="w-v" data-scramble data-charset="hex">bc1q·····················</span></div>
-              <div class="w-row"><span class="w-k">accounts</span><span class="w-v">multi-account</span></div>
-              <div class="w-row"><span class="w-k">keys</span><span class="w-v">Android Keystore</span></div>
-              <div class="w-row"><span class="w-k">price</span><span class="w-v"><span class="ticker">live feed</span></span></div>
-            </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono">Oct 2025 – Present · in development</p>
-            <h3 class="card-title">Open-Source Bitcoin Wallet</h3>
-            <p>A FOSS, Bitcoin-only software wallet with BIP-84 multi-account support, Android Keystore security, and live price updates.</p>
-            <ul class="chips" aria-label="Stack">
-              <li>Bitcoin</li><li>BIP-84</li><li>Android Keystore</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Trading -->
-        <article class="card proj reveal">
-          <div class="viz viz-trade" aria-hidden="true">
-            <svg viewBox="0 0 320 150">
-              <path class="axis" d="M14 128 H306" />
-              <g class="candles">
-                <g style="--i:0" class="dn"><path d="M26 58 V96" /><rect x="22" y="64" width="8" height="24" /></g>
-                <g style="--i:1" class="dn"><path d="M46 70 V108" /><rect x="42" y="78" width="8" height="22" /></g>
-                <g style="--i:2" class="up"><path d="M66 74 V112" /><rect x="62" y="82" width="8" height="20" /></g>
-                <g style="--i:3" class="dn"><path d="M86 80 V118" /><rect x="82" y="88" width="8" height="22" /></g>
-                <g style="--i:4" class="up"><path d="M106 76 V114" /><rect x="102" y="84" width="8" height="24" /></g>
-                <g style="--i:5" class="up"><path d="M126 62 V100" /><rect x="122" y="68" width="8" height="24" /></g>
-                <g style="--i:6" class="up"><path d="M146 50 V86" /><rect x="142" y="56" width="8" height="22" /></g>
-                <g style="--i:7" class="dn"><path d="M166 52 V84" /><rect x="162" y="58" width="8" height="16" /></g>
-                <g style="--i:8" class="up"><path d="M186 40 V76" /><rect x="182" y="46" width="8" height="24" /></g>
-                <g style="--i:9" class="up"><path d="M206 28 V64" /><rect x="202" y="32" width="8" height="24" /></g>
-                <g style="--i:10" class="dn"><path d="M226 30 V60" /><rect x="222" y="36" width="8" height="16" /></g>
-                <g style="--i:11" class="up"><path d="M246 20 V52" /><rect x="242" y="24" width="8" height="20" /></g>
-                <g style="--i:12" class="up"><path d="M266 14 V44" /><rect x="262" y="18" width="8" height="18" /></g>
-              </g>
-              <path class="ema d" pathLength="1" d="M26 80 C60 92 80 100 106 96 S150 72 186 62 S240 36 266 28" />
-              <path class="sl" d="M100 112 H306" />
-              <text class="svg-mono sl-t" x="306" y="108" text-anchor="end">stop · max daily loss</text>
-              <path class="entry" d="M106 124 l-5 8 h10 z" />
-              <text class="svg-mono dim" x="14" y="146">EMA cross + RSI filter + risk guardrails</text>
-            </svg>
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono">Dec 2025 – May 2026</p>
-            <h3 class="card-title">Day-Trading Algorithm Study</h3>
-            <p>Studied U.S.-market trading and risk-management frameworks to inform algorithmic decision-making, using real-time data, pattern-recognition models, and risk-control logic in Python, paper-traded with hard guardrails.</p>
-            <ul class="chips" aria-label="Stack">
-              <li>Python</li><li>Market data</li><li>Risk controls</li><li>Backtesting</li>
+        <article class="memo">
+          <div class="memo-tab">Internship</div>
+          <div class="memo-body">
+            <p class="role"><span>Cybersecurity Intern</span><span>Sep 2024 – Jun 2025 · Hackensack, NJ</span></p>
+            <h3>Dellicker Strategies</h3>
+            <p class="memo-sub">A veteran-owned company that manages cybersecurity for New Jersey school districts.</p>
+            <ul class="ticks">
+              <li>Reviewed district cybersecurity, business-management practices, and acceptable-use policies against NIST and ISO 27001.</li>
+              <li>Presented machine-learning best practices to a board of 5+ district clients, back when ML was just arriving in schools.</li>
             </ul>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ============ EDUCATION ============ -->
-    <section class="section container" id="education" aria-labelledby="h-edu">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">03</span>
-        <h2 class="sec-title" id="h-edu">Education</h2>
-        <span class="sec-tag mono">traceroute</span>
-      </header>
+    <!-- ================= PROJECTS ================= -->
+    <section class="sheet sheet-projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="sheet-head">
+          <h2 id="projects-title">Projects</h2>
+          <p>Most of these started because I needed the thing myself.</p>
+        </header>
 
-      <div class="trace card reveal">
-        <p class="trace-cmd mono"><span class="prompt">$</span> traceroute anthony <span class="dim">--path education</span></p>
-        <ol class="hops">
-          <li class="hop" style="--i:0">
-            <span class="hop-n mono">1</span>
-            <div class="hop-main">
-              <h3>Bergen Community College <span class="hop-where">Paramus, NJ</span></h3>
-              <p class="hop-deg">Associate of Science, Cybersecurity. Completed while dual-enrolled in high school.</p>
-              <p class="hop-course">Networking Technologies &amp; Security · Cryptography · Digital Forensics · Computer Hardware · Python</p>
-            </div>
-            <span class="hop-t mono">2021 – 2025</span>
-          </li>
-          <li class="hop" style="--i:1">
-            <span class="hop-n mono">2</span>
-            <div class="hop-main">
-              <h3>Stevens Institute of Technology <span class="hop-where">Hoboken, NJ</span></h3>
-              <p class="hop-deg">Coursework in Cybersecurity.</p>
-              <p class="hop-course">Data Structures · Discrete Mathematics · Java · Operating Systems · Algorithms</p>
-            </div>
-            <span class="hop-t mono">2025 – 2026</span>
-          </li>
-          <li class="hop hop-current" style="--i:2">
-            <span class="hop-n mono">3</span>
-            <div class="hop-main">
-              <h3>New Jersey Institute of Technology <span class="hop-where">Newark, NJ</span></h3>
-              <p class="hop-deg">B.S. Information Technology, concentration in Cybersecurity · Ying Wu College of Computing</p>
-              <p class="hop-course">Physical &amp; Wireless Networking Technologies and Security</p>
-            </div>
-            <span class="hop-t mono">exp. Fall 2027 <b>◀ current hop</b></span>
-          </li>
-        </ol>
-      </div>
-    </section>
+        <div class="proj-layout">
 
-    <!-- ============ ACTIVITIES ============ -->
-    <section class="section container" id="activities" aria-labelledby="h-act">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">04</span>
-        <h2 class="sec-title" id="h-act">Competition</h2>
-        <span class="sec-tag mono">high scores</span>
-      </header>
-
-      <div class="act-grid">
-        <article class="card reveal">
-          <div class="viz viz-ctf" aria-hidden="true">
-            <div class="ctf mono">
-              <div class="ctf-flag"><span data-scramble data-charset="flag">jctf{f0r3ns1cs_st3g0_0s1nt}</span></div>
-              <div class="ctf-board">
-                <div class="ctf-row"><span>04</span><span class="bar"><i style="--w:92%"></i></span></div>
-                <div class="ctf-row"><span>05</span><span class="bar"><i style="--w:86%"></i></span></div>
-                <div class="ctf-row me"><span>06</span><span class="bar"><i style="--w:80%"></i></span><b>us</b></div>
-                <div class="ctf-row"><span>07</span><span class="bar"><i style="--w:71%"></i></span></div>
+          <!-- MakerMetrics -->
+          <article class="mod mod-mm" id="p-mm">
+            <div class="mod-copy">
+              <div class="mm-title">
+                <img src="/assets/makermetrics-logo.webp" width="64" height="64" alt="" class="mm-logo" />
+                <div>
+                  <h3>MakerMetrics</h3>
+                  <p class="role"><span class="live">Live</span><span>Jan 2026 – present</span></p>
+                </div>
+              </div>
+              <p>Open-source sales analytics for Etsy sellers. You import the CSV exports Etsy already gives you, and it builds a multi-tenant dashboard with forecasting, customer and product insights, and an AI analyst that uses your own API key.</p>
+              <p class="stack">Next.js · TypeScript · Supabase (Postgres with row-level security) · Vercel</p>
+              <p class="links">
+                <a class="text-link" href="https://makermetrics.pro" target="_blank" rel="noopener">makermetrics.pro <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/ButterMyGit/MakerMetrics" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+            <div class="mm-demo" id="mm-demo" data-view="mm">
+              <div class="mm-demo-head">
+                <div class="mm-file" id="mm-file" aria-hidden="true">
+                  <svg viewBox="0 0 40 50"><path d="M3 2h24l10 10v36H3z" /><path d="M27 2v10h10" /><path class="r" d="M9 22h20M9 28h22M9 34h16M9 40h20" /></svg>
+                  <span>EtsySoldOrders.csv</span>
+                </div>
+                <button class="btn btn-tonal btn-sm" id="mm-import" type="button">Import sample CSV</button>
+              </div>
+              <div class="mm-dash" id="mm-dash" data-state="empty">
+                <p class="mm-empty">No data yet. Import a CSV export to begin.</p>
+                <div class="mm-kpis" aria-live="polite">
+                  <div><span>Orders</span><b data-to="184">0</b></div>
+                  <div><span>Net revenue</span><b data-to="6920" data-prefix="$">$0</b></div>
+                  <div><span>Repeat buyers</span><b data-to="9" data-suffix="%">0%</b></div>
+                </div>
+                <svg class="mm-chart" viewBox="0 0 320 120" aria-hidden="true">
+                  <g class="bars"></g>
+                  <path class="trend" pathLength="1" />
+                  <path class="fc" />
+                </svg>
+                <p class="mm-note">Sample shop data · 12 months + forecast</p>
               </div>
             </div>
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono">Fall 2021</p>
-            <h3 class="card-title">JerseyCTF <span class="card-role">6th place</span></h3>
-            <p>Competed against 15+ advanced teams as a 9th grader and placed 6th overall.</p>
-            <ul class="chips" aria-label="Skills">
-              <li>Digital forensics</li><li>Steganography</li><li>Python</li><li>OSINT</li>
-            </ul>
-          </div>
-        </article>
+          </article>
 
-        <article class="card reveal">
-          <div class="viz viz-dance" aria-hidden="true">
-            <svg viewBox="0 0 320 130">
-              <g class="prints">
-                <g class="print" style="--i:0"><g transform="translate(40 86) rotate(-12)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="40" y="122" text-anchor="middle">2</text></g>
-                <g class="print" style="--i:1"><g transform="translate(76 58) rotate(8)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="76" y="30" text-anchor="middle">3</text></g>
-                <g class="print" style="--i:2"><g transform="translate(116 84) rotate(-6)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="116" y="122" text-anchor="middle">4</text></g>
-                <g class="print" style="--i:3"><g transform="translate(146 56) rotate(10)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="146" y="30" text-anchor="middle">&amp;</text></g>
-                <g class="print" style="--i:4"><g transform="translate(176 84) rotate(-8)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="176" y="122" text-anchor="middle">1</text></g>
-                <g class="print" style="--i:5"><g transform="translate(214 56) rotate(14)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="214" y="30" text-anchor="middle">2</text></g>
-                <g class="print" style="--i:6"><g transform="translate(250 82) rotate(-4)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="250" y="122" text-anchor="middle">3</text></g>
-                <g class="print" style="--i:7"><g transform="translate(284 54) rotate(12)"><ellipse rx="7" ry="12" /><ellipse cy="17" rx="5" ry="6" /></g><text class="svg-mono" x="284" y="30" text-anchor="middle">4&amp;1</text></g>
-              </g>
-              <text class="svg-mono dim" x="10" y="12">cha-cha · forward basic</text>
+          <!-- Loom -->
+          <article class="mod mod-loom" id="p-loom">
+            <div class="mod-copy">
+              <h3>Project Loom</h3>
+              <p class="role"><span>In development</span><span>Jun 2026 – present</span></p>
+              <p>A local-first memory system for AI assistants. Instead of storing loose sentences about you, it ingests dated evidence, orders it by when things actually happened, and keeps versioned hypotheses that get stronger or weaker as new evidence arrives.</p>
+              <p class="stack">Python · KuzuDB (graph) · LanceDB (vectors) · FastMCP · local LLMs</p>
+            </div>
+            <div class="loom-demo" data-view="loom">
+              <div class="seg" role="tablist" aria-label="Memory model">
+                <button role="tab" id="loom-tab-flat" aria-selected="false" aria-controls="loom-flat">Typical memory</button>
+                <button role="tab" id="loom-tab-loom" aria-selected="true" aria-controls="loom-graph">Loom</button>
+              </div>
+              <div class="loom-pane" id="loom-flat" role="tabpanel" aria-labelledby="loom-tab-flat" hidden>
+                <ul class="flat">
+                  <li>&ldquo;User likes self-hosting.&rdquo;</li>
+                  <li>&ldquo;User has a Raspberry Pi.&rdquo;</li>
+                  <li>&ldquo;User uses Vercel.&rdquo;</li>
+                </ul>
+                <p class="loom-cap">Sentences with no dates, no evidence, and no way to tell which one is out of date.</p>
+              </div>
+              <div class="loom-pane" id="loom-graph" role="tabpanel" aria-labelledby="loom-tab-loom">
+                <div class="hyp">
+                  <div class="hyp-top">
+                    <span class="hyp-label">Hypothesis</span>
+                    <span class="hyp-status" id="hyp-status">Proposed</span>
+                  </div>
+                  <p class="hyp-text">Prefers owning infrastructure over renting it</p>
+                  <div class="hyp-meter"><i id="hyp-fill"></i></div>
+                  <p class="hyp-conf">confidence <b id="hyp-conf">0.50</b></p>
+                </div>
+                <ol class="evidence" id="evidence">
+                  <li data-date="2026-01" data-delta="-0.08"><time>Jan 2026</time>Ships MakerMetrics on hosted Vercel and Supabase</li>
+                  <li data-date="2024-09" data-delta="0.12"><time>Sep 2024</time>Sets up a Raspberry Pi server with Docker</li>
+                  <li data-date="2026-06" data-delta="0.12"><time>Jun 2026</time>Designs Loom to run fully on-device</li>
+                  <li data-date="2025-10" data-delta="0.09"><time>Oct 2025</time>Starts a self-custody Bitcoin wallet</li>
+                  <li data-date="2025-01" data-delta="0.09"><time>Jan 2025</time>Adds a WireGuard VPN to the home lab</li>
+                </ol>
+                <div class="loom-foot">
+                  <p class="loom-cap" id="loom-cap">Evidence arrives in ingest order.</p>
+                  <button class="btn btn-text btn-sm" id="loom-run" type="button">Reconcile</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bitcoin -->
+          <article class="mod mod-btc" id="p-btc">
+            <div class="mod-copy">
+              <h3>Open-Source Bitcoin Wallet</h3>
+              <p class="role"><span>In development</span><span>Oct 2025 – present</span></p>
+              <p>A free, Bitcoin-only software wallet with BIP-84 multi-account support, keys protected by the Android Keystore, and live price updates.</p>
+            </div>
+            <div class="bip" id="bip">
+              <p class="bip-label">Every address comes from a derivation path. Tap a part of it.</p>
+              <div class="bip-path" role="group" aria-label="BIP-84 derivation path">
+                <button type="button" data-seg="m" class="on">m</button><span>/</span>
+                <button type="button" data-seg="purpose">84&prime;</button><span>/</span>
+                <button type="button" data-seg="coin">0&prime;</button><span>/</span>
+                <button type="button" data-seg="account" id="bip-acct">0&prime;</button><span>/</span>
+                <button type="button" data-seg="change" id="bip-change">0</button><span>/</span>
+                <button type="button" data-seg="index" id="bip-index">0</button>
+              </div>
+              <div class="bip-explain" id="bip-explain" aria-live="polite"></div>
+              <div class="bip-controls">
+                <div class="stepper"><span>Account</span><button type="button" data-step="account" data-dir="-1" aria-label="Previous account">−</button><b id="bip-acct-n">1</b><button type="button" data-step="account" data-dir="1" aria-label="Next account">+</button></div>
+                <div class="stepper"><span>Address</span><button type="button" data-step="index" data-dir="-1" aria-label="Previous address">−</button><b id="bip-index-n">1</b><button type="button" data-step="index" data-dir="1" aria-label="Next address">+</button></div>
+                <label class="switch"><input type="checkbox" id="bip-change-toggle" /><span class="switch-track"><span class="switch-thumb"></span></span><span>Change address</span></label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pi -->
+          <article class="mod mod-pi" id="p-pi">
+            <div class="mod-copy">
+              <h3>Raspberry Pi Home Lab</h3>
+              <p class="role"><span>Sep 2024 – present</span></p>
+              <p>A self-hosted server running 10+ Docker containers behind Cloudflare DNS, a WireGuard VPN, and dynamic DNS. Every change, fix, and outage is written up in Obsidian.</p>
+            </div>
+            <ul class="rack" aria-label="Services on the server" data-view="rack">
+              <li><i></i>reverse proxy</li>
+              <li><i></i>wireguard vpn</li>
+              <li><i></i>container manager</li>
+              <li><i></i>password vault</li>
+              <li><i></i>file sync</li>
+              <li><i></i>document archive</li>
+              <li><i></i>media server</li>
+              <li class="more">+ more</li>
+            </ul>
+            <p class="pi-log"><span>2024-12-31</span> change log starts <span>2025-01-04</span> VPN added</p>
+          </article>
+
+          <!-- Trading -->
+          <article class="mod mod-trade" id="p-trade">
+            <div class="mod-copy">
+              <h3>Day-Trading Algorithm Study</h3>
+              <p class="role"><span>Completed</span><span>Dec 2025 – May 2026</span></p>
+              <p>Studied U.S. market trading and risk-management frameworks to inform algorithmic decisions, using real-time data, pattern recognition, and risk-control logic in Python. Everything ran on paper trading with hard limits.</p>
+            </div>
+            <svg class="trade-chart" viewBox="0 0 300 120" aria-hidden="true" data-view="chart">
+              <path class="t-grid" d="M0 30H300M0 60H300M0 90H300" />
+              <path class="t-price" pathLength="1" d="M0 84 L18 80 L34 86 L50 78 L66 82 L82 70 L98 74 L114 62 L130 66 L146 52 L162 58 L178 46 L194 50 L210 38 L226 44 L242 30 L258 34 L274 24 L300 20" />
+              <path class="t-ema" pathLength="1" d="M0 86 C60 84 100 74 150 60 S250 34 300 26" />
+              <path class="t-stop" d="M82 92 H300" />
+              <circle class="t-entry" cx="82" cy="70" r="4" />
+              <text x="296" y="106" text-anchor="end">stop / daily loss limit</text>
             </svg>
-          </div>
-          <div class="card-body">
-            <p class="card-meta mono">2010 – Present</p>
-            <h3 class="card-title">Competitive Ballroom Dancer</h3>
-            <ul class="podium">
-              <li><b>2nd</b> in the world · Under-21 Rhythm</li>
-              <li><b>1st</b> in the U.S. · Youth Pre-Championship Rhythm</li>
-            </ul>
-            <p class="muted">Sixteen years of training in precision, timing, and performing under pressure.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section class="section container" id="skills" aria-labelledby="h-skills">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">05</span>
-        <h2 class="sec-title" id="h-skills">Skills</h2>
-        <span class="sec-tag mono">patch panel</span>
-      </header>
-      <p class="sec-intro reveal">Hover or tap any skill to trace where it&rsquo;s used, or pick a project to see what it runs on.</p>
-
-      <div class="patch card reveal" id="patch">
-        <svg class="patch-cables" id="patch-cables" aria-hidden="true"></svg>
-        <ul class="patch-col patch-skills" aria-label="Skills">
-          <li><button type="button" data-skill data-uses="loom trading ctf">Python</button></li>
-          <li><button type="button" data-skill data-uses="mm">TypeScript</button></li>
-          <li><button type="button" data-skill data-uses="mm">Next.js · React</button></li>
-          <li><button type="button" data-skill data-uses="mm">Supabase · Postgres RLS</button></li>
-          <li><button type="button" data-skill data-uses="mm">HTML · CSS · JavaScript</button></li>
-          <li><button type="button" data-skill data-uses="mm">Vercel</button></li>
-          <li><button type="button" data-skill data-uses="loom">Graph &amp; vector DBs</button></li>
-          <li><button type="button" data-skill data-uses="loom mm">LLM tooling · MCP</button></li>
-          <li><button type="button" data-skill data-uses="mm loom trading wallet">Git</button></li>
-          <li><button type="button" data-skill data-uses="pi">Docker</button></li>
-          <li><button type="button" data-skill data-uses="pi">WireGuard VPN</button></li>
-          <li><button type="button" data-skill data-uses="pi">Cloudflare DNS · DDNS</button></li>
-          <li><button type="button" data-skill data-uses="pi course">Linux · Windows</button></li>
-          <li><button type="button" data-skill data-uses="course">Network admin (Cisco)</button></li>
-          <li><button type="button" data-skill data-uses="dell">NIST · ISO 27001</button></li>
-          <li><button type="button" data-skill data-uses="ctf course">Forensics · Stego · OSINT</button></li>
-          <li><button type="button" data-skill data-uses="wallet course">Cryptography · Bitcoin</button></li>
-          <li><button type="button" data-skill data-uses="trading slab">Risk &amp; unit economics</button></li>
-          <li><button type="button" data-skill data-uses="slab">E-commerce growth · SEO</button></li>
-          <li><button type="button" data-skill data-uses="pi loom">Obsidian knowledge systems</button></li>
-        </ul>
-        <ul class="patch-col patch-nodes" aria-label="Work">
-          <li><button type="button" data-node="slab">TheSlabGuy</button></li>
-          <li><button type="button" data-node="dell">Dellicker Strategies</button></li>
-          <li><button type="button" data-node="mm">MakerMetrics</button></li>
-          <li><button type="button" data-node="loom">Project Loom</button></li>
-          <li><button type="button" data-node="pi">Pi Home Lab</button></li>
-          <li><button type="button" data-node="wallet">Bitcoin Wallet</button></li>
-          <li><button type="button" data-node="trading">Trading Study</button></li>
-          <li><button type="button" data-node="ctf">JerseyCTF</button></li>
-          <li><button type="button" data-node="course">Coursework</button></li>
-        </ul>
-        <p class="patch-readout mono" id="patch-readout" aria-live="polite">20 skills · 9 endpoints · select one to trace</p>
-      </div>
-    </section>
-
-    <!-- ============ CREDENTIALS ============ -->
-    <section class="section container" id="credentials" aria-labelledby="h-cred">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">06</span>
-        <h2 class="sec-title" id="h-cred">Credentials</h2>
-        <span class="sec-tag mono">cert chain</span>
-      </header>
-
-      <div class="cred-grid">
-        <div class="card reveal">
-          <ol class="chain">
-            <li class="cert" style="--i:0">
-              <span class="cert-k mono">issued · May 2023</span>
-              <b>TryHackMe Cyber Defense</b>
-              <span class="cert-s mono">path completed</span>
-            </li>
-            <li class="cert" style="--i:1">
-              <span class="cert-k mono">issued · Jan 2025</span>
-              <b>CompTIA IT Fundamentals (ITF+)</b>
-              <span class="cert-s mono">valid</span>
-            </li>
-            <li class="cert cert-pending" style="--i:2">
-              <span class="cert-k mono">pending · 2026</span>
-              <b>CompTIA Security+</b>
-              <span class="cert-s mono">in progress</span>
-            </li>
-          </ol>
+          </article>
         </div>
-        <div class="card reveal lang">
-          <p class="card-meta mono">locales</p>
-          <ul class="langs">
-            <li><span class="hello" lang="bg">Здравей</span><span>Bulgarian</span><em class="mono">fluent</em></li>
-            <li><span class="hello" lang="ru">Привет</span><span>Russian</span><em class="mono">conversational</em></li>
-            <li><span class="hello" lang="es">Hola</span><span>Spanish</span><em class="mono">conversational</em></li>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS GRAPH ================= -->
+    <section class="sheet sheet-skills" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="sheet-head">
+          <h2 id="skills-title">Skills</h2>
+          <p>Every skill, linked to where I&rsquo;ve actually used it. Hover or tap a node to trace it, and drag things around if you like.</p>
+        </header>
+        <div class="graph-shell">
+          <canvas id="graph" aria-hidden="true"></canvas>
+          <div class="graph-legend" aria-hidden="true">
+            <span><i class="lg-work"></i>Work</span>
+            <span><i class="lg-proj"></i>Project</span>
+            <span><i class="lg-act"></i>School &amp; activities</span>
+            <span><i class="lg-skill"></i>Skill</span>
+          </div>
+          <p class="graph-readout" id="graph-readout" aria-hidden="true">Nothing selected</p>
+        </div>
+        <div class="sr-only" id="graph-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="sheet sheet-edu" id="education" aria-labelledby="edu-title">
+      <div class="wrap">
+        <header class="sheet-head">
+          <h2 id="edu-title">Education</h2>
+          <p>A community-college degree finished in high school, then straight on to a bachelor&rsquo;s.</p>
+        </header>
+        <ol class="schools">
+          <li class="school is-now">
+            <div class="school-when"><span class="chip-now">Current</span>Graduating Fall 2027</div>
+            <div class="school-main">
+              <h3>New Jersey Institute of Technology</h3>
+              <p class="school-deg">B.S. Information Technology, concentration in Cybersecurity · Ying Wu College of Computing</p>
+              <p class="school-course">Physical and wireless networking technologies and security</p>
+            </div>
+            <span class="school-where">Newark, NJ</span>
+          </li>
+          <li class="school">
+            <div class="school-when">Sep 2025 – May 2026</div>
+            <div class="school-main">
+              <h3>Stevens Institute of Technology</h3>
+              <p class="school-deg">Coursework in Cybersecurity</p>
+              <p class="school-course">Data structures, discrete mathematics, Java, operating systems, algorithms</p>
+            </div>
+            <span class="school-where">Hoboken, NJ</span>
+          </li>
+          <li class="school">
+            <div class="school-when">Sep 2021 – May 2025</div>
+            <div class="school-main">
+              <h3>Bergen Community College</h3>
+              <p class="school-deg">A.S. Cybersecurity, completed while dual-enrolled in high school</p>
+              <p class="school-course">Networking and security, cryptography, digital forensics, computer hardware, Python</p>
+            </div>
+            <span class="school-where">Paramus, NJ</span>
+          </li>
+        </ol>
+
+        <div class="certs">
+          <h3 class="minor-title">Certifications</h3>
+          <ul>
+            <li class="cert-pending"><b>CompTIA Security+</b><span>In progress, expected 2026</span></li>
+            <li><b>CompTIA IT Fundamentals (ITF+)</b><span>January 2025</span></li>
+            <li><b>TryHackMe Cyber Defense</b><span>May 2023</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section container contact" id="contact" aria-labelledby="h-contact">
-      <header class="sec-head reveal">
-        <span class="sec-num mono">07</span>
-        <h2 class="sec-title" id="h-contact">Contact</h2>
-        <span class="sec-tag mono">handshake</span>
-      </header>
+    <!-- ================= ACTIVITIES ================= -->
+    <section class="sheet sheet-act" id="activities" aria-labelledby="act-title">
+      <div class="wrap">
+        <header class="sheet-head">
+          <h2 id="act-title">Activities</h2>
+        </header>
+        <div class="act-layout">
+          <article class="ctf" id="ctf">
+            <div class="ctf-copy">
+              <p class="role"><span>JerseyCTF</span><span>Fall 2021</span></p>
+              <h3>6th place out of 15+ teams, as a 9th grader.</h3>
+              <p>Capture-the-flag challenges in digital forensics, steganography, Python, and OSINT. Here&rsquo;s a small one: the flag below went through three encodings. Undo them in the right order.</p>
+            </div>
+            <div class="ctf-box">
+              <p class="ctf-label">ciphertext</p>
+              <output class="ctf-out" id="ctf-out" aria-live="polite"></output>
+              <div class="ctf-ops" role="group" aria-label="Decoding steps">
+                <button type="button" class="btn btn-tonal btn-sm" data-op="reverse">Reverse</button>
+                <button type="button" class="btn btn-tonal btn-sm" data-op="b64">From Base64</button>
+                <button type="button" class="btn btn-tonal btn-sm" data-op="rot13">ROT13</button>
+                <button type="button" class="btn btn-text btn-sm" data-op="reset">Reset</button>
+              </div>
+              <p class="ctf-steps" id="ctf-steps">Steps applied: none</p>
+            </div>
+          </article>
 
-      <div class="card contact-card reveal">
-        <div class="viz viz-shake" aria-hidden="true">
-          <svg viewBox="0 0 360 132">
-            <path class="axis" d="M44 20 V118" /><path class="axis" d="M316 20 V118" />
-            <text class="svg-mono" x="44" y="12" text-anchor="middle">you</text>
-            <text class="svg-mono" x="316" y="12" text-anchor="middle">anthony</text>
-            <path class="hs hs1" pathLength="1" d="M48 36 L312 50" />
-            <path class="hs-a hs-a1" d="M313 50 L303 45 L303.6 54.6 Z" />
-            <text class="svg-mono hs-t hs-t1" x="180" y="36" text-anchor="middle">SYN</text>
-            <path class="hs hs2" pathLength="1" d="M312 64 L48 78" />
-            <path class="hs-a hs-a2" d="M47 78 L56.6 72.5 L57.1 82.1 Z" />
-            <text class="svg-mono hs-t hs-t2" x="180" y="64" text-anchor="middle">SYN-ACK</text>
-            <path class="hs hs3" pathLength="1" d="M48 92 L312 106" />
-            <path class="hs-a hs-a3" d="M313 106 L303 101 L303.6 110.6 Z" />
-            <text class="svg-mono hs-t hs-t3" x="180" y="92" text-anchor="middle">ACK</text>
-            <text class="svg-mono hs-est" x="180" y="128" text-anchor="middle">CONNECTION ESTABLISHED</text>
-          </svg>
-        </div>
-        <div class="card-body">
-          <h3 class="contact-title">Let&rsquo;s open a connection.</h3>
-          <p>Recruiting, a founder building something, or a technical question about one of my projects. My inbox is open.</p>
-          <div class="contact-links">
-            <a class="btn btn-primary" href="mailto:anthonykanev@yahoo.com">anthonykanev@yahoo.com</a>
-            <a class="btn" href="https://www.linkedin.com/in/anthony-kanev" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn" href="https://github.com/ButterMyGit" target="_blank" rel="noopener">GitHub ↗</a>
-            <a class="btn btn-ghost" href="/Anthony_Kanev_Resume.pdf" download>Résumé PDF ↓</a>
-          </div>
+          <article class="dance">
+            <p class="role"><span>Competitive ballroom</span><span>2010 – present</span></p>
+            <h3>2nd in the world, Under-21 Rhythm.</h3>
+            <p>Also 1st in the U.S. in Youth Pre-Championship Rhythm. Competing since 2010.</p>
+          </article>
+
+          <article class="langs">
+            <h3 class="minor-title">Languages</h3>
+            <ul>
+              <li><b>Bulgarian</b><span>Fluent</span></li>
+              <li><b>Russian</b><span>Conversational</span></li>
+              <li><b>Spanish</b><span>Conversational</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer container">
-    <span class="mono">© 2026 Anthony Kanev · hand-built with HTML, CSS &amp; vanilla JS</span>
-    <button class="linkish mono" type="button" id="replay-intro">↺ replay intro</button>
-  </footer>
+    <!-- ================= CONTACT ================= -->
+    <section class="sheet sheet-contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Recruiting for an internship, building something, or curious about one of these projects? Email is the fastest way to reach me.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-filled btn-lg" href="mailto:anthonykanev@yahoo.com">anthonykanev@yahoo.com</a>
+          <div class="contact-row">
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/anthony-kanev" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-outline" href="https://github.com/ButterMyGit" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-outline" href="/Anthony_Kanev_Resume.pdf" download>Resume (PDF)</a>
+          </div>
+        </div>
+      </div>
+      <footer class="wrap foot">
+        <span>© 2026 Anthony Kanev</span>
+        <span>Built by hand with HTML, CSS, and JavaScript. Updated September 2026.</span>
+      </footer>
+    </section>
+  </main>
 </body>
 </html>
