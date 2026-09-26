@@ -7,7 +7,7 @@
     ['slab', 'TheSlabGuy', 'work'],
     ['dell', 'Dellicker Strategies', 'work'],
     ['mm', 'MakerMetrics', 'proj'],
-    ['loom', 'Project Loom', 'proj'],
+    ['loom', 'Project LOOM', 'proj'],
     ['pi', 'Pi Home Lab', 'proj'],
     ['wallet', 'Bitcoin Wallet', 'proj'],
     ['trading', 'Trading Study', 'proj'],
