@@ -265,6 +265,29 @@
     var fpts = MM_FC.map(function (v, i) { return [last[0] + (i + 1) * step, base - (v / max) * 96]; });
     fc.setAttribute('d', 'M' + last[0] + ' ' + last[1] + ' L' + fpts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'));
     var running = false;
+    var label = $('.mm-label', btn);
+    var loader = null;
+    if (window.AKShape) {
+      loader = document.createElementNS(NS, 'svg');
+      loader.setAttribute('viewBox', '0 0 100 100');
+      loader.setAttribute('class', 'loader');
+      loader.setAttribute('aria-hidden', 'true');
+      var lp = document.createElementNS(NS, 'path');
+      lp.setAttribute('d', window.AKShape('cookie8'));
+      loader.appendChild(lp);
+      btn.insertBefore(loader, label);
+    }
+    // M3 Expressive loading indicator: the shape morphs through the shape set while it spins
+    var morph = null;
+    function loading(on) {
+      btn.classList.toggle('is-loading', on);
+      if (!loader) return;
+      var p = loader.firstChild;
+      if (on && !REDUCE && p.animate && window.CSS && CSS.supports('d', 'path("M0 0")')) {
+        var seq = ['cookie8', 'clover4', 'burst', 'cookie6', 'circle', 'cookie8'].map(function (n) { return { d: 'path("' + window.AKShape(n) + '")' }; });
+        try { morph = p.animate(seq, { duration: 2400, iterations: Infinity, easing: 'cubic-bezier(.3,1.4,.5,1)' }); } catch (e) { morph = null; }
+      } else if (!on && morph) { morph.cancel(); morph = null; }
+    }
 
     function count(el) {
       var to = +el.dataset.to, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
@@ -291,6 +314,8 @@
       if (running) return;
       running = true;
       btn.disabled = true;
+      label.textContent = 'Syncing';
+      loading(true);
       reset();
       await wait(REDUCE ? 0 : 250);
       file.classList.add('sent');
@@ -308,7 +333,8 @@
       fc.classList.add('show');
       file.classList.remove('sent');
       file.classList.add('done');
-      btn.textContent = 'Import again';
+      loading(false);
+      label.textContent = 'Sync again';
       btn.disabled = false;
       running = false;
     }

@@ -7,18 +7,38 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
   // scalloped shapes in the spirit of Material 3 Expressive
-  var SHAPES = { cookie12: [12, 0.06], cookie8: [8, 0.1], clover4: [4, 0.22], burst: [16, 0.045] };
-  $$('path[data-shape]').forEach(function (p) {
-    var s = SHAPES[p.getAttribute('data-shape')];
-    if (!s) return;
+  // Every shape uses the same number of points, so any two can morph into each other.
+  var SHAPES = { cookie12: [12, 0.06], cookie8: [8, 0.1], cookie6: [6, 0.12], clover4: [4, 0.22], burst: [16, 0.045], circle: [1, 0], sunny: [8, 0.04] };
+  function shapePath(name) {
+    var s = SHAPES[name];
+    if (!s) return null;
     var n = s[0], a = s[1], steps = 160, d = '';
     for (var i = 0; i < steps; i++) {
       var t = (i / steps) * Math.PI * 2;
       var r = (48 * (1 + a * Math.cos(n * t))) / (1 + a);
       d += (i ? 'L' : 'M') + (50 + r * Math.cos(t - Math.PI / 2)).toFixed(2) + ' ' + (50 + r * Math.sin(t - Math.PI / 2)).toFixed(2);
     }
-    p.setAttribute('d', d + 'Z');
+    return d + 'Z';
+  }
+  window.AKShape = shapePath;
+  $$('path[data-shape]').forEach(function (p) {
+    var d = shapePath(p.getAttribute('data-shape'));
+    if (d) p.setAttribute('d', d);
   });
+
+  // shape morph on hover, where the browser can animate the CSS d property
+  var canMorph = window.CSS && CSS.supports && CSS.supports('d', 'path("M0 0")');
+  if (canMorph) {
+    var MORPH = { cookie12: 'clover4', clover4: 'cookie12', cookie8: 'circle', cookie6: 'sunny', burst: 'cookie6' };
+    $$('.now-list li').forEach(function (li) {
+      var p = $('path[data-shape]', li);
+      if (!p) return;
+      var to = shapePath(MORPH[p.getAttribute('data-shape')]);
+      if (!to) return;
+      li.addEventListener('pointerenter', function () { p.style.d = 'path("' + to + '")'; });
+      li.addEventListener('pointerleave', function () { p.style.d = ''; });
+    });
+  }
 
   window.AKWidgets && window.AKWidgets.init();
   var graph = window.AKGraph && window.AKGraph.init();
@@ -28,13 +48,23 @@
 
   // top bar shadow
   var bar = $('#topbar');
+  var dock = $('#dock');
+  var lastY = window.scrollY;
   var ticking = false;
   window.addEventListener('scroll', function () {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
-      bar.classList.toggle('scrolled', window.scrollY > 8);
+      var y = window.scrollY;
+      bar.classList.toggle('scrolled', y > 8);
+      // floating toolbar: tuck away while scrolling down, come back on the way up
+      if (dock) {
+        if (y > lastY + 6 && y > 300) dock.classList.add('away');
+        else if (y < lastY - 6 || y < 300) dock.classList.toggle('away', false);
+        if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) dock.classList.toggle('away', false);
+      }
+      lastY = y;
     });
   }, { passive: true });
 
@@ -65,14 +95,19 @@
       gio.observe($('#graph'));
     }
 
-    var links = {};
-    $$('.topnav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var navLinks = $$('.topnav a, .dock a');
+    // sections without their own nav link highlight the closest one
+    var ALIAS = { theslabguy: 'work', activities: 'education' };
     var nav = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        $$('.topnav a.active').forEach(function (x) { x.classList.remove('active'); });
-        var id = en.target.id === 'activities' ? 'education' : en.target.id;
-        if (links[id]) links[id].classList.add('active');
+        var id = ALIAS[en.target.id] || en.target.id;
+        navLinks.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('active', on);
+          if (on) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     $$('main section[id]').forEach(function (s) { nav.observe(s); });

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Anthony Kanev · Cybersecurity student at NJIT</title>
-  <meta name="description" content="Anthony Kanev is a junior at NJIT studying Information Technology with a concentration in Cybersecurity. He runs TheSlabGuy, built MakerMetrics, and maintains a self-hosted home lab." />
+  <meta name="description" content="Anthony Kanev is a junior at NJIT studying Information Technology with a concentration in Cybersecurity. He runs TheSlabGuy, built MakerMetrics, leads a ground-support project for the NJIT Rocketry Club&rsquo;s NASA RockSat team, and maintains a self-hosted home lab." />
   <meta name="theme-color" content="#f5f1e8" />
   <link rel="canonical" href="https://www.anthonykanev.com/" />
   <meta property="og:type" content="website" />
@@ -81,6 +81,14 @@
     </div>
   </header>
 
+  <nav class="dock" id="dock" aria-label="Sections">
+    <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18" /></svg><span>Work</span></a>
+    <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="3.5" /><rect x="4" y="13" width="7" height="7" rx="3.5" /><rect x="13" y="13" width="7" height="7" rx="2" /></svg><span>Projects</span></a>
+    <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" /><path d="M8.3 8.2l2.6 7.5M15.9 7.6l-2.8 8.2M8.5 6.8l7-.6" /></svg><span>Skills</span></a>
+    <a href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z" /><path d="M6.5 11.5V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.5M21.5 9.5V15" /></svg><span>School</span></a>
+    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg><span>Contact</span></a>
+  </nav>
+
   <main id="main">
 
     <!-- ================= INTRO ================= -->
@@ -89,9 +97,9 @@
         <div class="intro-copy">
           <p class="eyebrow">Anthony Kanev · Fair Lawn, NJ</p>
           <h1 id="intro-title">Junior @ NJIT, studying IT with a concentration in Cybersecurity.</h1>
-          <p class="lede">Hi, nice to meet you! Outside of class, I keep a Raspberry Pi home lab running with various Docker containers. I also run <a href="#theslabguy">TheSlabGuy</a>, a small Etsy business that makes custom acrylic trading-card displays, and I built <a href="#p-mm">MakerMetrics</a>, an open-source analytics tool designed for Etsy store owners.</p>
+          <p class="lede">Hi, nice to meet you! Outside of class, I keep a Raspberry Pi home lab running with various Docker containers. I also run <a href="#theslabguy">TheSlabGuy</a>, a small Etsy business that makes custom acrylic trading-card displays, and I built <a href="#p-mm">MakerMetrics</a>, a profit-analytics service for Etsy sellers. At NJIT I&rsquo;m the <a href="#rocketry">Rocketry Club&rsquo;s</a> system administrator.</p>
           <p class="lede lede-2">I&rsquo;m looking for internships in cybersecurity, database/infrastructure management, and business IT.</p>
-          <div class="intro-actions">
+          <div class="intro-actions btn-group">
             <a class="btn btn-filled" href="mailto:anthonykanev@yahoo.com">Email me</a>
             <a class="btn btn-outline" href="https://www.linkedin.com/in/anthony-kanev" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn btn-outline" href="https://github.com/ButterMyGit" target="_blank" rel="noopener">GitHub</a>
@@ -112,6 +120,11 @@
               <span class="now-v"><a href="#theslabguy">TheSlabGuy</a> on Etsy since March 2025.</span>
             </li>
             <li>
+              <svg class="now-shape s-amber" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie6" /></svg>
+              <span class="now-k">Leading</span>
+              <span class="now-v">The Pelican ground-support project for <a href="#rocketry">NJIT Rocketry</a>&rsquo;s NASA RockSat team.</span>
+            </li>
+            <li>
               <svg class="now-shape s-plum" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="cookie8" /></svg>
               <span class="now-k">Building</span>
               <span class="now-v"><a href="#p-mm">MakerMetrics</a> and <a href="#p-loom">Project LOOM</a>.</span>
@@ -119,7 +132,7 @@
             <li>
               <svg class="now-shape s-leaf" viewBox="0 0 100 100" aria-hidden="true"><path data-shape="burst" /></svg>
               <span class="now-k">Currently studying for</span>
-              <span class="now-v">CompTIA Security+.</span>
+              <span class="now-v">CompTIA Security+, exam planned for December 2026.</span>
             </li>
           </ul>
         </aside>
@@ -131,14 +144,35 @@
       <div class="wrap">
         <header class="sheet-head">
           <h2 id="work-title">Work Experience</h2>
-          <p>Dellicker Strategies and TheSlabGuy</p>
+          <p>NJIT Rocketry, Dellicker Strategies, and TheSlabGuy</p>
         </header>
 
-        <article class="dellicker">
-          <div class="dellicker-main">
+        <article class="job job-rocket" id="rocketry">
+          <div class="job-main">
+            <p class="role"><span>System Administrator &amp; Team Lead</span><span>Sep 2026 – present · Newark, NJ</span></p>
+            <h3>NJIT Rocketry Club</h3>
+            <p class="job-sub">The club&rsquo;s NASA RockSat team has more than 70 members.</p>
+            <ul class="ticks">
+              <li>Elected System Administrator on the executive board. I manage access and credentials for every club account and I&rsquo;m rebuilding the club website.</li>
+              <li>Lead Pelican, the team&rsquo;s Electrical Ground Support Equipment (EGSE) project. Pelican is modeled on NASA&rsquo;s own test case for the RockSat payload program.</li>
+            </ul>
+          </div>
+          <div class="rocket-card" aria-hidden="true">
+            <svg class="rocket-shape" viewBox="0 0 100 100"><path data-shape="burst" /></svg>
+            <span class="rocket-kicker">NASA RockSat</span>
+            <dl class="rocket-facts">
+              <div><dt>Team</dt><dd>70+</dd></div>
+              <div><dt>Project</dt><dd>Pelican EGSE</dd></div>
+              <div><dt>Board seat</dt><dd>Sysadmin</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="job dellicker">
+          <div class="job-main">
             <p class="role"><span>Cybersecurity Intern</span><span>Sep 2024 – Jun 2025 · Hackensack, NJ</span></p>
             <h3>Dellicker Strategies</h3>
-            <p class="dellicker-sub">A veteran-owned company that manages cybersecurity for New Jersey school districts.</p>
+            <p class="job-sub">A veteran-owned company that manages cybersecurity for New Jersey school districts.</p>
             <ul class="ticks">
               <li>Reviewed district cybersecurity, business-management practices, and acceptable-use policies against NIST and ISO 27001.</li>
               <li>Presented machine-learning best practices to a board of 5+ district clients, back when ML was just arriving in schools.</li>
@@ -184,9 +218,9 @@
             <h3 id="slabguy-title">TheSlabGuy</h3>
             <p>I design recessed acrylic displays with original background art for trading cards, make them to order, and sell them on Etsy.</p>
             <dl class="results" data-view="bars">
-              <div><dt>Profit margin</dt><dd><strong>Over 60%</strong> on average, from tuning shipping, materials, and production</dd></div>
-              <div><dt>Sales</dt><dd><strong>200+ in 2026</strong>, more than the previous nine months combined</dd></div>
-              <div><dt>Traffic records</dt><dd>Etsy search visits were up <strong>18,983%</strong> year over year; social referrals were up <strong>35,100%</strong> from Instagram Reels content</dd></div>
+              <div><dt>Profit margin</dt><dd><strong>Over 50%</strong>, from tuning shipping, materials, and production</dd></div>
+              <div><dt>Sales</dt><dd><strong>230+ in 2026</strong>, more than the previous nine months combined</dd></div>
+              <div><dt>Traffic</dt><dd><strong>11K visitors</strong> and <strong>19K page views</strong> in 2026, from Etsy SEO and Instagram Reels</dd></div>
               <div>
                 <dt>Conversion</dt>
                 <dd>
@@ -217,30 +251,30 @@
                 <img src="/assets/makermetrics-logo.webp" width="64" height="64" alt="" class="mm-logo" />
                 <div>
                   <h3>MakerMetrics</h3>
-                  <p class="role"><span class="live">Live</span><span>Jan 2026 – present</span></p>
+                  <p class="role"><span class="live">Live</span><span>Founder &amp; developer · Jan 2026 – present</span></p>
                 </div>
               </div>
-              <p>Open-source sales analytics for Etsy sellers. You import the CSV exports Etsy already gives you, and it fills a very useful dashboard with forecasting, customer and product insights. You can import an LLM API key to analyze that data!</p>
-              <p class="stack">Next.js · TypeScript · Supabase (Postgres with row-level security) · Vercel</p>
+              <p>A multi-tenant analytics service for Etsy sellers. It connects to a shop through Etsy&rsquo;s OAuth API, syncs orders, reviews, listings, and the fee ledger, and works out the true profit on every order and every product.</p>
+              <p>Each shop&rsquo;s data is isolated with row-level security. API keys and tokens are encrypted with AES-256-GCM, webhooks are signed, and buyer data is pseudonymized.</p>
+              <p class="stack">Next.js · TypeScript · Supabase (Postgres) · Vercel · Stripe billing · Etsy OAuth API</p>
               <p class="links">
                 <a class="text-link" href="https://makermetrics.pro" target="_blank" rel="noopener">makermetrics.pro <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="https://github.com/ButterMyGit/MakerMetrics" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
               </p>
             </div>
             <div class="mm-demo" id="mm-demo" data-view="mm">
               <div class="mm-demo-head">
                 <div class="mm-file" id="mm-file" aria-hidden="true">
                   <svg viewBox="0 0 40 50"><path d="M3 2h24l10 10v36H3z" /><path d="M27 2v10h10" /><path class="r" d="M9 22h20M9 28h22M9 34h16M9 40h20" /></svg>
-                  <span>EtsySoldOrders.csv</span>
+                  <span>Etsy shop · OAuth</span>
                 </div>
-                <button class="btn btn-tonal btn-sm" id="mm-import" type="button">Import sample CSV</button>
+                <button class="btn btn-tonal btn-sm" id="mm-import" type="button"><span class="mm-label">Sync sample shop</span></button>
               </div>
               <div class="mm-dash" id="mm-dash" data-state="empty">
-                <p class="mm-empty">No data yet. Import a CSV export to begin.</p>
+                <p class="mm-empty">No data yet. Connect an Etsy shop to begin.</p>
                 <div class="mm-kpis" aria-live="polite">
                   <div><span>Orders</span><b data-to="184">0</b></div>
                   <div><span>Net revenue</span><b data-to="6920" data-prefix="$">$0</b></div>
-                  <div><span>Repeat buyers</span><b data-to="9" data-suffix="%">0%</b></div>
+                  <div><span>True profit</span><b data-to="3710" data-prefix="$">$0</b></div>
                 </div>
                 <svg class="mm-chart" viewBox="0 0 320 120" aria-hidden="true">
                   <g class="bars"></g>
@@ -302,8 +336,8 @@
           <article class="mod mod-btc" id="p-btc">
             <div class="mod-copy">
               <h3>Open-Source Bitcoin Wallet</h3>
-              <p class="role"><span>In development</span><span>Oct 2025 – present</span></p>
-              <p>I am a proponent for self-custody and financial freedom. I&rsquo;m learning how to make my own BTC-only software wallet with multi-account support, Android Keystore key protection, and live price updates.</p>
+              <p class="role"><span>Open source</span><span>Oct 2025 – Jan 2026</span></p>
+              <p>I&rsquo;m a proponent of self-custody and financial freedom. I worked on a free, open-source, Bitcoin-only software wallet with BIP-84 multi-account support, Android Keystore key protection, and live price updates.</p>
             </div>
             <div class="bip" id="bip">
               <p class="bip-label">Every address comes from a derivation path. Tap a part of it.</p>
@@ -330,6 +364,7 @@
               <h3 class="pi-title"><img class="pi-mark" src="/assets/raspberry-pi.webp" width="255" height="320" alt="" /><span>Raspberry Pi<br>Home Lab</span></h3>
               <p class="role"><span>Sep 2024 – present</span></p>
               <p>A self-hosted server running 10+ Docker containers behind Cloudflare DNS, a WireGuard VPN, and dynamic DNS. I log every change, fix, and outage in my <a href="https://obsidian.md" target="_blank" rel="noopener">Obsidian</a> vault.</p>
+              <p>I also reverse-engineered a Bluetooth thermal label printer, so TheSlabGuy shipping labels print on their own: drop a PDF into an SMB share, or send it to a Telegram bot from anywhere.</p>
             </div>
             <ul class="rack" aria-label="Services on the server" data-view="rack">
               <li><i></i>reverse proxy</li>
@@ -339,6 +374,7 @@
               <li><i></i>file sync</li>
               <li><i></i>document archive</li>
               <li><i></i>media server</li>
+              <li><i></i>label printer</li>
               <li class="more">+ more</li>
             </ul>
             <p class="pi-log"><span>2024-12-31</span> change log starts <span>2025-01-04</span> VPN added</p>
@@ -398,7 +434,7 @@
             <div class="school-main">
               <h3>New Jersey Institute of Technology</h3>
               <p class="school-deg">B.S. Information Technology, concentration in Cybersecurity · Ying Wu College of Computing</p>
-              <p class="school-course">Physical and wireless networking technologies and security, Java, MySQL</p>
+              <p class="school-course">Physical and wireless networking technologies and security, Java, JavaScript, PHP, MySQL</p>
             </div>
             <span class="school-where">Newark, NJ</span>
           </li>
@@ -406,8 +442,8 @@
             <div class="school-when">Sep 2025 – May 2026</div>
             <div class="school-main">
               <h3>Stevens Institute of Technology</h3>
-              <p class="school-deg">Coursework in Cybersecurity</p>
-              <p class="school-course">Data structures, discrete mathematics, calculus, Java, operating systems, algorithms</p>
+              <p class="school-deg">Computer science and cybersecurity coursework</p>
+              <p class="school-course">Data structures, discrete mathematics, algorithms, operating systems, calculus, Java, JavaScript</p>
             </div>
             <span class="school-where">Hoboken, NJ</span>
           </li>
@@ -423,11 +459,12 @@
         </ol>
 
         <div class="certs">
-          <h3 class="minor-title">Certifications</h3>
+          <h3 class="minor-title">Certifications &amp; training</h3>
           <ul>
-            <li class="cert-pending"><b>CompTIA Security+</b><span>In progress, expected 2026</span></li>
+            <li class="cert-pending"><b>CompTIA Security+</b><span>In progress, expected December 2026</span></li>
             <li><b>CompTIA IT Fundamentals (ITF+)</b><span>January 2025</span></li>
             <li><b>TryHackMe Cyber Defense</b><span>May 2023</span></li>
+            <li><b>Kase Scenarios</b><span>Training</span></li>
           </ul>
         </div>
       </div>
@@ -471,7 +508,7 @@
               <li><b>English</b><span>Native</span></li>
               <li><b>Bulgarian</b><span>Native</span></li>
               <li><b>Russian</b><span>Conversational</span></li>
-              <li><b>Spanish</b><span>Basic</span></li>
+              <li><b>Spanish</b><span>Conversational</span></li>
             </ul>
           </article>
         </div>
@@ -483,11 +520,11 @@
       <div class="wrap contact-grid">
         <div>
           <h2 id="contact-title">Get in touch</h2>
-          <p>Let&rsquo;s get in contact! If you have any questions about my projects or would like to work with me, let me know send me an email or shoot me a message on LinkedIn.</p>
+          <p>Let&rsquo;s get in contact! If you have any questions about my projects or would like to work with me, send me an email or a message on LinkedIn.</p>
         </div>
         <div class="contact-actions">
           <a class="btn btn-filled btn-lg" href="mailto:anthonykanev@yahoo.com">anthonykanev@yahoo.com</a>
-          <div class="contact-row">
+          <div class="contact-row btn-group">
             <a class="btn btn-outline" href="https://www.linkedin.com/in/anthony-kanev" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn btn-outline" href="https://github.com/ButterMyGit" target="_blank" rel="noopener">GitHub</a>
             <a class="btn btn-outline" href="/Anthony_Kanev_Resume.pdf" download>Resume (PDF)</a>
