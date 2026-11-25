@@ -541,6 +541,65 @@
     });
   }
 
+  // ---------- DanceHeats preview ----------
+  function initDH() {
+    var root = $('#dh-demo');
+    if (!root) return;
+    var chips = $$('.dh-chip', root), rows = $$('#dh-list li', root), countEl = $('#dh-count');
+    // comps per results system, from the live site's homepage
+    var COUNTS = { ndca: 473, cm: 1, wdsf: 14, tt: 3 };
+    function refresh(animate) {
+      var on = {}, total = 0, n = 0;
+      chips.forEach(function (c) { if (c.classList.contains('on')) { on[c.dataset.src] = 1; total += COUNTS[c.dataset.src]; n++; } });
+      var shown = rows.filter(function (r) {
+        var vis = !!on[r.dataset.src];
+        if (vis && r.hidden && animate && !REDUCE) { r.classList.add('enter'); setTimeout(function () { r.classList.toggle('enter', false); }, 520); }
+        r.hidden = !vis;
+        return vis;
+      });
+      rows.forEach(function (r) { r.classList.toggle('first', false); r.classList.toggle('last', false); });
+      if (shown.length) { shown[0].classList.add('first'); shown[shown.length - 1].classList.add('last'); }
+      countEl.textContent = n ? total.toLocaleString('en-US') + (total === 1 ? ' competition' : ' competitions') + ' from ' + n + (n === 1 ? ' results system' : ' results systems') : 'Pick at least one results system';
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var on = !c.classList.contains('on');
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on);
+        refresh(true);
+      });
+    });
+    refresh(false);
+
+    var tabC = $('#dh-tab-comps'), tabK = $('#dh-tab-career'), paneC = $('#dh-comps'), paneK = $('#dh-career');
+    var bars = $('.dh-dances', root);
+    function select(career) {
+      tabK.setAttribute('aria-selected', career);
+      tabC.setAttribute('aria-selected', !career);
+      paneK.hidden = !career;
+      paneC.hidden = career;
+      if (career) {
+        bars.classList.toggle('in', false);
+        void bars.offsetWidth;
+        requestAnimationFrame(function () { bars.classList.add('in'); });
+      }
+    }
+    tabC.addEventListener('click', function () { select(false); });
+    tabK.addEventListener('click', function () { select(true); });
+    [tabC, tabK].forEach(function (t) {
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = t === tabC ? tabK : tabC; o.focus(); o.click(); }
+      });
+    });
+
+    var theme = $('#dh-theme');
+    theme.addEventListener('click', function () {
+      var dark = root.dataset.theme !== 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      theme.setAttribute('aria-pressed', dark);
+    });
+  }
+
   // ---------- home lab ----------
   W.rackView = function (el) {
     $$('li i', el).forEach(function (i, n) { i.style.transitionDelay = (n * 130) + 'ms'; });
@@ -550,6 +609,7 @@
   W.init = function () {
     initSlab();
     initMM();
+    initDH();
     initLoom();
     initBip();
     initCtf();
