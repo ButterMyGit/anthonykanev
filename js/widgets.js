@@ -600,6 +600,103 @@
     });
   }
 
+  // ---------- Pistachio net worth chart ----------
+  function initPistachio() {
+    var root = $('#pis');
+    if (!root) return;
+    var svg = $('#pis-chart'), line = $('.pis-line', svg), area = $('.pis-area', svg), inv = $('.pis-inv', svg);
+    var scrub = $('.pis-scrub', svg), dot = $('.pis-dot', svg);
+    var valEl = $('#pis-val'), chgEl = $('#pis-chg'), dateEl = $('#pis-date');
+    var ranges = $$('.pis-ranges button', root), eye = $('#pis-eye');
+
+    // a made-up 14-month portfolio, like the app's built-in Demo Mode (seeded, so it's the same every visit)
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var END = new Date(2026, 10, 30), DAYS = 426, days = [];
+    var invested = 12000, units = 12000, price = 1;
+    for (var i = 0; i < DAYS; i++) {
+      var d = new Date(END); d.setDate(END.getDate() - (DAYS - 1 - i));
+      if (i > 0 && d.getDate() === 1) { invested += 1500; units += 1500 / price; }
+      price *= 1 + (rnd() - 0.488) * 0.016;
+      if (i === 160) price *= 0.93;
+      days.push({ d: d, worth: units * price, inv: invested });
+    }
+    var W = 300, H = 140, pad = 8;
+    var cur = [];
+    var fmt = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+    var fmtD = function (d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+
+    function slice(r) {
+      var n = { '1M': 30, '3M': 91, '1Y': 365 }[r];
+      if (r === 'YTD') return days.filter(function (p) { return p.d.getFullYear() === END.getFullYear(); });
+      return n ? days.slice(-n) : days;
+    }
+    function draw(r) {
+      cur = slice(r);
+      var lo = Infinity, hi = -Infinity;
+      cur.forEach(function (p) { lo = Math.min(lo, p.worth, p.inv); hi = Math.max(hi, p.worth, p.inv); });
+      var span = hi - lo || 1;
+      cur.forEach(function (p, i) {
+        p.x = cur.length > 1 ? (i / (cur.length - 1)) * W : W / 2;
+        p.y = pad + (1 - (p.worth - lo) / span) * (H - pad * 2);
+        p.iy = pad + (1 - (p.inv - lo) / span) * (H - pad * 2);
+      });
+      var dl = cur.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join('');
+      line.setAttribute('d', dl);
+      area.setAttribute('d', dl + 'L' + W + ' ' + H + 'L0 ' + H + 'Z');
+      inv.setAttribute('d', cur.map(function (p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.iy.toFixed(1); }).join(''));
+      if (!REDUCE && line.animate) {
+        line.animate([{ opacity: 0.2, transform: 'scaleY(.85)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,1.2,.4,1)' });
+      }
+      readout(null);
+    }
+    function readout(p) {
+      var at = p || cur[cur.length - 1];
+      // gain over what was put in, so deposits don't count as returns
+      var chg = at.worth - at.inv;
+      valEl.textContent = fmt(at.worth);
+      chgEl.textContent = (chg < 0 ? '−' : '+') + fmt(Math.abs(chg)) + ' (' + (chg < 0 ? '−' : '+') + Math.abs(chg / at.inv * 100).toFixed(1) + '%) gain';
+      chgEl.classList.toggle('neg', chg < 0);
+      dateEl.textContent = p ? fmtD(p.d) : fmtD(at.d);
+    }
+    function at(e) {
+      var r = svg.getBoundingClientRect();
+      var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      var p = cur[Math.round(x * (cur.length - 1))];
+      scrub.setAttribute('x1', p.x); scrub.setAttribute('x2', p.x);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+      readout(p);
+    }
+    var down = false;
+    svg.addEventListener('pointerdown', function (e) { down = true; svg.classList.add('scrubbing'); at(e); });
+    svg.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse' || down) { svg.classList.add('scrubbing'); at(e); }
+    });
+    function stop() { down = false; svg.classList.remove('scrubbing'); readout(null); }
+    svg.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') stop(); else down = false; });
+    svg.addEventListener('pointerleave', stop);
+    svg.addEventListener('pointercancel', stop);
+
+    var range = 'ALL';
+    ranges.forEach(function (b) {
+      b.addEventListener('click', function () {
+        range = b.dataset.r;
+        ranges.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          if (on) x.setAttribute('aria-pressed', 'true'); else x.removeAttribute('aria-pressed');
+        });
+        draw(range);
+      });
+    });
+    eye.addEventListener('click', function () {
+      var on = !root.classList.contains('blur');
+      root.classList.toggle('blur', on);
+      eye.setAttribute('aria-pressed', on);
+    });
+    draw(range);
+  }
+
   // ---------- home lab ----------
   W.rackView = function (el) {
     $$('li i', el).forEach(function (i, n) { i.style.transitionDelay = (n * 130) + 'ms'; });
@@ -610,6 +707,7 @@
     initSlab();
     initMM();
     initDH();
+    initPistachio();
     initLoom();
     initBip();
     initCtf();
